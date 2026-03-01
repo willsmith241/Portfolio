@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add/Edit Project</title>
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+   
+  <header class="admin-header">Add/Edit Project</header>
+   <a href="{% url 'admin_dashboard' %}">back to admin</a>
+  <main class="container">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn-add">Save</button>
+    </form>
+  </main>
+</body>
+</html>

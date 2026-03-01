@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ item.title }} - Portfolio{% endblock %}
+
+{% block content %}
+<section class="portfolio-detail-section mt-5">
+  <div class="mt-5">
+    <br>
+    <br>
+
+  </div>
+  <div class="container mt-5">
+    <h2 class="mb-4">{{ item.title }}</h2>
+
+    <div class="row">
+      <div class="col-md-6">
+        {% if item.image %}
+          <img src="{{ item.image.url }}" alt="{{ item.title }}" class="img-fluid rounded shadow">
+        {% else %}
+          <img src="{% static 'img/default.jpg' %}" alt="No image" class="img-fluid rounded shadow">
+        {% endif %}
+      </div>
+
+      <div class="col-md-6">
+        <h4>Category: {{ item.get_category_display }}</h4>
+        <p><strong>Created on:</strong> {{ item.date_created|date:"F j, Y" }}</p>
+        <div class="description mt-3">
+          <p>{{ item.description }}</p>
+        </div>
+          {% if item.pdf %}
+          <a href="{{ item.pdf.url }}" target="_blank" class="btn btn-success btn-sm mt-2">
+            Open Full PDF
+          </a>
+        {% endif %}
+
+        <a href="{% url 'portfolio' %}" class="btn btn-primary btn-sm mt-2">← Back to Portfolio</a>
+      </div>
+    </div>
+  </div>
+  <div class="mt-5">
+    <br>
+    <br>
+  </div>
+</section>
+{% endblock %}

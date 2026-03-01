@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add/Edit Hobby</title>
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+  <a href="{% url 'admin_dashboard' %}">back to admin</a>
+  <header class="admin-header">Add/Edit Hobby</header>
+  <main class="container">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn-add">Save</button>
+    </form>
+  </main>
+</body>
+</html>

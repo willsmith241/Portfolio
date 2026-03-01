@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Seyyadali - Portfolio{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<section class="portfolio-section">
+  <div class="container">
+    <!-- Section Title -->
+    <div class="section-title" data-aos="fade-up">
+      <h2>My Portfolio</h2>
+      <div class="underline"></div>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="portfolio-filter" data-aos="fade-up">
+      <ul>
+        <li class="{% if not current_category %}active{% endif %}">
+          <a href="{% url 'portfolio' %}">All</a>
+        </li>
+        <li class="{% if current_category == 'poster' %}active{% endif %}">
+          <a href="{% url 'portfolio' %}?category=poster">Graphic Design</a>
+        </li>
+        <li class="{% if current_category == 'branding' %}active{% endif %}">
+          <a href="{% url 'portfolio' %}?category=branding">Branding</a>
+        </li>
+        <li class="{% if current_category == 'magzin' %}active{% endif %}">
+        <a href="{% url 'portfolio' %}?category=magzin">Magazines & Comics</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Portfolio Items -->
+    <div class="row portfolio-container">
+      {% for item in items %}
+      <div class="col-md-6 col-lg-4 portfolio-item" data-aos="zoom-in" data-aos-delay="{{ forloop.counter|add:'100' }}">
+        <div class="portfolio-card">
+          <div class="portfolio-img">
+            {% if item.image %}
+              <img src="{{ item.image.url }}" alt="{{ item.title }}" class="img-fluid">
+            {% else %}
+              <img src="{% static 'img/default.jpg' %}" alt="No image" class="img-fluid">
+            {% endif %}
+            
+            <!-- Overlay with button -->
+            <div class="portfolio-overlay">
+              <div class="portfolio-info">
+                <h4>{{ item.title }}</h4>
+                <p>{{ item.get_category_display }}</p>
+                <a href="{% url 'portfolio_detail' item.id %}" 
+                   
+                   class="btn btn-primary btn-sm">
+                   View Details
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>No portfolio items found in this category. Check back soon!</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Bootstrap JS (needed for modal to work) -->
+ 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

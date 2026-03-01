@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hobbies</title>
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+  <header class="admin-header">Hobbies</header>
+  <main class="container">
+     <a href="{% url 'admin_dashboard' %}">back to admin</a><br>
+    <a onclick="alert('are your sure')" href="{% url 'hobby_add' %}" class="btn-add">+ Add Hobby</a>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for hobby in hobbies %}
+        <tr>
+          <td>{{ hobby.id }}</td>
+          <td>{{ hobby.name }}</td>
+          <td>
+            <a href="{% url 'hobby_edit' hobby.id %}" class="btn-edit">Edit</a>
+            <a href="{% url 'hobby_delete' hobby.id %}" class="btn-delete">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No hobbies yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #000; /* Black background */
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 380px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+      color: #fff;
+      position: relative;
+      margin-top: 80px; 
+
+    }
+
+    /* Lady character image */
+    .character {
+      width: 150px;
+      margin-bottom: 15px;
+      filter: drop-shadow(5px 5px 12px rgba(0,0,0,0.7));
+    }
+
+    .login-box h2 {
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    .login-box input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border: none;
+      border-radius: 12px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    .login-box button:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-secondary {
+      background: #444;
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: #666;
+    }
+
+    .funny-text {
+      font-size: 14px;
+      margin-top: 8px;
+      color: #fce4ec;
+    }
+    
+  </style>
+</head>
+<body>
+   
+  <div class="login-box mt-5">
+    
+    <!-- Lady Cartoon PNG with shadow -->
+    
+        <img src="https://static.vecteezy.com/system/resources/previews/055/758/211/non_2x/cartoon-illustration-of-an-angry-girl-showing-fury-on-transparent-background-free-png.png" alt="Lady Character" class="character">
+
+    <h2>
+        Are you sure, Admin? 🤨</h2>
+    
+
+    <form method="POST">
+      {% csrf_token %}
+      <input type="password" name="password" placeholder="Enter password" required>
+       <p class="funny-text">Okay... then enter the secret password.  
+      (I won’t tell you 😜)</p>
+      <img src="https://png.pngtree.com/png-vector/20231122/ourmid/pngtree-3d-woman-carrying-flashlight-and-pointing-it-at-her-face-png-image_10643379.png" alt="Lady Character" class="character">
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- Extra button -->
+    <a href="{% url 'home' %}">
+      <button type="button" class="btn-secondary" onclick="alert('Good choice 😅')">
+        Sorry, I’m not admin
+      </button>
+    </a>
+  </div>
+</body>
+</html>

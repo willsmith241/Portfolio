@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Seyyadali - About Me{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>About Me</h2>
+            <div class="underline"></div>
+        </div>
+        
+        <div class="row align-items-center">
+            <div class="col-lg-5" data-aos="fade-right">
+                <div class="about-img">
+                    <img src="{% static 'img/img3.jpg' %}" alt="Seyyadali" class="img-fluid rounded-3">
+                </div>
+            </div>
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="about-content">
+                    <h3>I'm Seyyadali, a passionate self-learner</h3>
+                    <p>I am a self-taught professional specializing in Graphic Design, Video Editing, and Full Stack Development with Python Django. My journey in the creative and technical fields has been driven by curiosity and a desire to continuously learn and improve.</p>
+                    <p>Based in Thiruvananthapuram, Kerala, I combine technical expertise with creative vision to deliver high-quality work that meets client needs and exceeds expectations.</p>
+                    <div class="personal-info">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>smithwillsmith@gmil.com</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91 9188691578</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Thiruvananthapuram, Kerala, 695521</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>Self-Learner</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="skills-section">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>My Skills</h2>
+            <div class="underline"></div>
+        </div>
+        
+        <div class="row">
+            {% for skill in skills %}
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:'100' }}">
+                <div class="skill-item">
+                    <h4>{{ skill.name }}</h4>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: {{ skill.proficiency }}%" 
+                             aria-valuenow="{{ skill.proficiency }}" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>Skills will be added soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="hobbies-section">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>My Hobbies</h2>
+            <div class="underline"></div>
+        </div>
+        
+        <div class="row justify-content-center">
+            {% for hobby in hobbies %}
+            <div class="col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="{{ forloop.counter|add:'100' }}">
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="{{ hobby.icon }}"></i>
+                    </div>
+                    <h4>{{ hobby.name }}</h4>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fas fa-swimming-pool"></i>
+                    </div>
+                    <h4>Swimming</h4>
+                </div>
+            </div>
+            <div class="col-12 text-center">
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h4>Playing Football</h4>
+                </div>
+            </div>
+            <div class="col-12 text-center">
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h4>Watching Movies</h4>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
